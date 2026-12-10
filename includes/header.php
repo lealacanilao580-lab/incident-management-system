@@ -684,14 +684,15 @@ body.admin-layout {
                         </a>
                     </li>
 
-                    <li class="nav-item">
-                        <a
-                            class="nav-link <?= $currentPage === 'about.php' ? 'active' : '' ?>"
-                            href="/about.php"
-                        >
-                            About
-                        </a>
-                    </li>
+                  
+<li class="nav-item">
+    <a
+        class="nav-link"
+        href="/#about"
+    >
+        About
+    </a>
+</li>
 
                     <?php if ($isResident): ?>
 
