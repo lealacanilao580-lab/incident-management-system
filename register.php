@@ -243,7 +243,7 @@ body.register-page footer {
             rgba(19, 82, 48, 0.65),
             rgba(8, 43, 27, 0.82)
         ),
-        url('/incident_management/assets/images/lemery-municipal-hall.jpg');
+        url('/assets/images/lemery-municipal-hall.jpg');
 
     background-size: cover;
     background-position: center center;

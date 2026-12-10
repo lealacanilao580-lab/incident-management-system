@@ -89,7 +89,7 @@ $redirect = 'login.php?loggedout=1';
             inset: 0;
             background-image:
                 linear-gradient(135deg, rgba(12,55,34,.88), rgba(19,82,48,.72), rgba(8,43,27,.88)),
-                url('/incident_management/assets/images/lemery-municipal-hall.jpg');
+                url('/assets/images/lemery-municipal-hall.jpg');
             background-size: cover;
             background-position: center;
             animation: bgSettle 4s var(--ease-out) both;

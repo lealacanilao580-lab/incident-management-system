@@ -21,7 +21,7 @@ $footerHotlines = [
                 <div class="footer-brand">
                     <div class="footer-brand-name">
                         <img
-                            src="/incident_management/assets/images/lemery-seal.png"
+                            src="/assets/images/lemery-seal.png"
                             alt="Official seal of the Municipality of Lemery"
                             class="footer-logo"
                         >
@@ -38,7 +38,7 @@ $footerHotlines = [
                         review reports and coordinate appropriate action.
                     </p>
 
-                    <a class="footer-report-btn" href="/incident_management/login.php">
+                    <a class="footer-report-btn" href="/login.php">
                         Log In to Report an Incident
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                     </a>
@@ -47,11 +47,11 @@ $footerHotlines = [
                 <!-- QUICK LINKS -->
                 <nav class="footer-links" aria-label="Footer quick links">
                     <h4>Quick Links</h4>
-                    <a href="/incident_management/index.php">Home</a>
-                    <a href="/incident_management/index.php#about">About</a>
-                    <a href="/incident_management/index.php#emergency-contacts">Contact</a>
-                    <a href="/incident_management/login.php">Log In</a>
-                    <a href="/incident_management/register.php">Create Account</a>
+                    <a href="/index.php">Home</a>
+                    <a href="/index.php#about">About</a>
+                    <a href="/index.php#emergency-contacts">Contact</a>
+                    <a href="/login.php">Log In</a>
+                    <a href="/register.php">Create Account</a>
                 </nav>
 
                 <!-- EMERGENCY HOTLINES -->
@@ -368,30 +368,30 @@ $footerHotlines = [
 <?php if (!empty($isResident) && isset($liveLastNotificationId)): ?>
 <script>
 window.LEMERY_LIVE = <?= json_encode([
-    'endpoint'            => '/incident_management/resident/live_updates.php',
-    'trackUrl'            => '/incident_management/resident/track_incident.php',
-    'notificationsUrl'    => '/incident_management/resident/notifications.php',
+    'endpoint'            => '/resident/live_updates.php',
+    'trackUrl'            => '/resident/track_incident.php',
+    'notificationsUrl'    => '/resident/notifications.php',
     'lastNotificationId'  => (int)$liveLastNotificationId,
 ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 </script>
-<script src="/incident_management/assets/js/live-status.js" defer></script>
+<script src="/assets/js/live-status.js" defer></script>
 <?php endif; ?>
 <?php if (!empty($isAdmin) && isset($liveLastIncidentId) && ($_GET['modal'] ?? '') !== '1'): ?>
 <script>
 window.LEMERY_ADMIN_LIVE = <?= json_encode([
-    'endpoint'       => '/incident_management/admin/live_updates.php',
-    'detailsUrl'     => '/incident_management/admin/incident_details.php',
+    'endpoint'       => '/admin/live_updates.php',
+    'detailsUrl'     => '/admin/incident_details.php',
     'lastIncidentId' => (int)$liveLastIncidentId,
     'pending'        => (int)$liveAdminPending,
 ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 </script>
-<script src="/incident_management/assets/js/admin-live.js" defer></script>
+<script src="/assets/js/admin-live.js" defer></script>
 <?php endif; ?>
 <?php if (empty($isAdmin)): ?>
 <!-- Day / night switch (button is printed by includes/header.php) -->
-<script src="/incident_management/assets/js/home-theme.js"></script>
+<script src="/assets/js/home-theme.js"></script>
 <?php endif; ?>
-<script src="/incident_management/assets/js/main.js"></script>
+<script src="/assets/js/main.js"></script>
 
 </body>
 </html>

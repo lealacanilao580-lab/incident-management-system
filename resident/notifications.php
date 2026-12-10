@@ -137,7 +137,7 @@ try {
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<link rel="stylesheet" href="/incident_management/assets/css/resident-portal.css">
+<link rel="stylesheet" href="/assets/css/resident-portal.css">
 
 <div class="rp" data-live-region="notifications" data-live-scope="notifications">
     <div class="container">

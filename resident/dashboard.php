@@ -5,7 +5,7 @@ require_once __DIR__ . '/../includes/functions.php';
 require_login();
 
 if (($_SESSION['user']['role'] ?? '') !== 'resident') {
-    header("Location: /incident_management/admin/dashboard.php");
+    header("Location: /admin/dashboard.php");
     exit;
 }
 

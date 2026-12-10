@@ -42,7 +42,7 @@ function require_login() {
     send_no_cache_headers();
 
     if (!is_logged_in()) {
-        header("Location: /incident_management/login.php");
+        header("Location: /login.php");
         exit;
     }
 
@@ -57,7 +57,7 @@ function require_login() {
             if ($activeValue === false || (int)$activeValue !== 1) {
                 $_SESSION = [];
                 session_destroy();
-                header("Location: /incident_management/login.php?error=disabled");
+                header("Location: /login.php?error=disabled");
                 exit;
             }
         } catch (Throwable $e) {
@@ -72,7 +72,7 @@ function require_login() {
     $currentPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
 
     if ($role === 'response_team' && $mustChangePassword && $currentPage !== 'change_password.php') {
-        header("Location: /incident_management/response_team/change_password.php");
+        header("Location: /response_team/change_password.php");
         exit;
     }
 }

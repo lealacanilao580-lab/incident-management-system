@@ -62,13 +62,13 @@ if ($isAdmin && isset($pdo)) {
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/incident_management/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
 
     <?php if (!$isAdmin): ?>
     <!-- Shared navbar: identical on Home, About and the resident portal -->
-    <link rel="stylesheet" href="/incident_management/assets/css/site-nav.css">
-    <link rel="stylesheet" href="/incident_management/assets/css/theme-toggle.css">
-    <link rel="stylesheet" href="/incident_management/assets/css/portal-dark.css">
+    <link rel="stylesheet" href="/assets/css/site-nav.css">
+    <link rel="stylesheet" href="/assets/css/theme-toggle.css">
+    <link rel="stylesheet" href="/assets/css/portal-dark.css">
     <?php endif; ?>
 
     <?php if (!$isAdmin): ?>
@@ -465,10 +465,10 @@ body.admin-layout {
     <!-- ADMIN TOP HEADER -->
     <header class="admin-topbar">
 
-        <a href="/incident_management/admin/dashboard.php" class="admin-brand">
+        <a href="/admin/dashboard.php" class="admin-brand">
 
             <img
-                src="/incident_management/assets/images/lemery-seal.png"
+                src="/assets/images/lemery-seal.png"
                 alt="Municipal Seal"
                 class="admin-brand-logo"
             >
@@ -491,7 +491,7 @@ body.admin-layout {
                 </span>
             </div>
 
-            <a href="/incident_management/logout.php" class="admin-logout">
+            <a href="/logout.php" class="admin-logout">
                 Log Out
             </a>
 
@@ -514,7 +514,7 @@ body.admin-layout {
     <!-- ADMINISTRATION -->
 
     <a
-        href="/incident_management/admin/dashboard.php"
+        href="/admin/dashboard.php"
         class="admin-sidebar-link <?= $currentPage === 'dashboard.php' ? 'active' : '' ?>"
     >
         <span class="sidebar-icon">▦</span>
@@ -522,7 +522,7 @@ body.admin-layout {
     </a>
 
     <a
-        href="/incident_management/admin/incidents.php"
+        href="/admin/incidents.php"
         class="admin-sidebar-link <?= in_array($currentPage, ['incidents.php', 'incident_details.php']) ? 'active' : '' ?>"
     >
         <span class="sidebar-icon">▤</span>
@@ -531,7 +531,7 @@ body.admin-layout {
     </a>
 
     <a
-        href="/incident_management/admin/incident_map.php"
+        href="/admin/incident_map.php"
         class="admin-sidebar-link <?= $currentPage === 'incident_map.php' ? 'active' : '' ?>"
     >
         <span class="sidebar-icon">⌖</span>
@@ -539,7 +539,7 @@ body.admin-layout {
     </a>
 
     <a
-        href="/incident_management/admin/incident_statistics.php"
+        href="/admin/incident_statistics.php"
         class="admin-sidebar-link <?= $currentPage === 'incident_statistics.php' ? 'active' : '' ?>"
     >
         <span class="sidebar-icon">▥</span>
@@ -556,7 +556,7 @@ body.admin-layout {
     </div>
 
     <a
-        href="/incident_management/admin/response_teams.php"
+        href="/admin/response_teams.php"
         class="admin-sidebar-link <?= $currentPage === 'response_teams.php' ? 'active' : '' ?>"
     >
         <span class="sidebar-icon">♧</span>
@@ -564,7 +564,7 @@ body.admin-layout {
     </a>
 
     <a
-        href="/incident_management/admin/team_accounts.php"
+        href="/admin/team_accounts.php"
         class="admin-sidebar-link <?= $currentPage === 'team_accounts.php' ? 'active' : '' ?>"
     >
         <span class="sidebar-icon">♙</span>
@@ -572,7 +572,7 @@ body.admin-layout {
     </a>
 
     <a
-        href="/incident_management/admin/response_history.php"
+        href="/admin/response_history.php"
         class="admin-sidebar-link <?= $currentPage === 'response_history.php' ? 'active' : '' ?>"
     >
         <span class="sidebar-icon">◷</span>
@@ -589,7 +589,7 @@ body.admin-layout {
     </div>
 
     <a
-        href="/incident_management/admin/activity_logs.php"
+        href="/admin/activity_logs.php"
         class="admin-sidebar-link <?= $currentPage === 'activity_logs.php' ? 'active' : '' ?>"
     >
         <span class="sidebar-icon">◷</span>
@@ -606,7 +606,7 @@ body.admin-layout {
     </div>
 
     <a
-        href="/incident_management/admin/users.php"
+        href="/admin/users.php"
         class="admin-sidebar-link <?= $currentPage === 'users.php' ? 'active' : '' ?>"
     >
         <span class="sidebar-icon">♙</span>
@@ -634,10 +634,10 @@ body.admin-layout {
         <div class="container">
 
             <a class="navbar-brand brand-lockup"
-               href="/incident_management/index.php">
+               href="/index.php">
 
                 <img
-                    src="/incident_management/assets/images/lemery-seal.png"
+                    src="/assets/images/lemery-seal.png"
                     alt="Municipal Seal of Lemery, Batangas"
                     class="municipal-logo"
                 >
@@ -678,7 +678,7 @@ body.admin-layout {
                     <li class="nav-item">
                         <a
                             class="nav-link <?= $currentPage === 'index.php' ? 'active' : '' ?>"
-                            href="/incident_management/index.php"
+                            href="/index.php"
                         >
                             Home
                         </a>
@@ -687,7 +687,7 @@ body.admin-layout {
                     <li class="nav-item">
                         <a
                             class="nav-link <?= $currentPage === 'about.php' ? 'active' : '' ?>"
-                            href="/incident_management/about.php"
+                            href="/about.php"
                         >
                             About
                         </a>
@@ -698,7 +698,7 @@ body.admin-layout {
                         <li class="nav-item">
                             <a
                                 class="nav-link <?= $currentPage === 'dashboard.php' ? 'active' : '' ?>"
-                                href="/incident_management/resident/dashboard.php"
+                                href="/resident/dashboard.php"
                             >
                                 My Dashboard
                             </a>
@@ -707,7 +707,7 @@ body.admin-layout {
                         <li class="nav-item">
                             <a
                                 class="nav-link <?= $currentPage === 'profile.php' ? 'active' : '' ?>"
-                                href="/incident_management/resident/profile.php"
+                                href="/resident/profile.php"
                             >
                                 My Profile
                             </a>
@@ -716,7 +716,7 @@ body.admin-layout {
                         <li class="nav-item">
                             <a
                                 class="nav-link notification-nav-link <?= $currentPage === 'notifications.php' ? 'active' : '' ?>"
-                                href="/incident_management/resident/notifications.php"
+                                href="/resident/notifications.php"
                             >
                                 <span aria-hidden="true"></span>
                                 Notifications
@@ -729,7 +729,7 @@ body.admin-layout {
                         <li class="nav-item">
                             <a
                                 class="btn btn-green-outline ms-lg-2"
-                                href="/incident_management/logout.php"
+                                href="/logout.php"
                             >
                                 Log Out
                             </a>
@@ -740,7 +740,7 @@ body.admin-layout {
                         <li class="nav-item">
                             <a
                                 class="nav-link"
-                                href="/incident_management/login.php"
+                                href="/login.php"
                             >
                                 Log In
                             </a>
@@ -749,7 +749,7 @@ body.admin-layout {
                         <li class="nav-item">
                             <a
                                 class="btn btn-green ms-lg-2"
-                                href="/incident_management/register.php"
+                                href="/register.php"
                             >
                                 Create Account
                             </a>

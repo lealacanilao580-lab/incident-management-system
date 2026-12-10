@@ -220,7 +220,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<link rel="stylesheet" href="/incident_management/assets/css/resident-portal.css">
+<link rel="stylesheet" href="/assets/css/resident-portal.css">
 
 <?php
 // Small facts shown at the top of the page
@@ -357,7 +357,7 @@ $firstLetter = strtoupper(mb_substr(trim($user['full_name']), 0, 1, 'UTF-8'));
                 <!-- TELEGRAM ALERTS -->
                 <section id="telegram">
                     <div class="rp-panel rp-pad" id="telegramCard"
-                         data-endpoint="/incident_management/resident/telegram_link.php"
+                         data-endpoint="/resident/telegram_link.php"
                          data-csrf="<?= e(csrf_token()) ?>">
 
                         <h2>Telegram alerts</h2>
@@ -486,7 +486,7 @@ $firstLetter = strtoupper(mb_substr(trim($user['full_name']), 0, 1, 'UTF-8'));
     </div>
 </div>
 
-<script src="/incident_management/assets/js/telegram-link.js"></script>
+<script src="/assets/js/telegram-link.js"></script>
 <script>
 (function () {
     // Show / hide password

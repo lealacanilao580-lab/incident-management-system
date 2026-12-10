@@ -1,6 +1,8 @@
 <?php
-$pageTitle = "Home";
+require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/header.php';
+
+$pageTitle = "Home";
 
 /* ---------- Data-driven content ---------- */
 
@@ -25,7 +27,7 @@ $reportUrl  = $isResident ? 'resident/report_incident.php' : 'register.php';
 $reportText = $isResident ? 'Report an Incident' : 'Report an Incident';
 ?>
 
-<link rel="stylesheet" href="/incident_management/assets/css/home.css">
+<link rel="stylesheet" href="/assets/css/home.css">
 <script>document.documentElement.classList.add('hp-js');</script>
 
 <!-- Icon sprite (stroke icons, inherit text colour) -->
@@ -600,7 +602,7 @@ $reportText = $isResident ? 'Report an Incident' : 'Report an Incident';
 <button type="button" class="hp-top" aria-label="Back to top"><svg class="hp-ic"><use href="#i-up"/></svg></button>
 <div class="hp-toast" role="status" aria-live="polite"></div>
 
-<script src="/incident_management/assets/js/home-network.js"></script>
-<script src="/incident_management/assets/js/home.js"></script>
+<script src="/assets/js/home-network.js"></script>
+<script src="/assets/js/home.js"></script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

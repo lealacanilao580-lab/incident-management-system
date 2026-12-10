@@ -26,7 +26,7 @@ require_login();
 
 if (($_SESSION['user']['role'] ?? '') !== 'resident') {
 
-    header("Location: /incident_management/admin/dashboard.php");
+    header("Location: /admin/dashboard.php");
 
     exit;
 
