@@ -1,0 +1,502 @@
+/* =========================================================
+   LEMERY INCIDENT MONITORING SYSTEM — COMPLETE UI REFRESH
+   Presentation-only layer. No application logic or workflows.
+========================================================= */
+:root {
+  --lm-green: #16834b;
+  --lm-green-deep: #075b32;
+  --lm-green-dark: #10452b;
+  --lm-green-soft: #eaf6ed;
+  --lm-page: #f4f8f5;
+  --lm-surface: #ffffff;
+  --lm-ink: #202a23;
+  --lm-muted: #6c7970;
+  --lm-line: #e2ebe4;
+  --lm-shadow: 0 12px 34px rgba(20, 65, 38, .065);
+  --lm-radius: 16px;
+}
+html { scroll-behavior: smooth; }
+body {
+  color: var(--lm-ink);
+  background: var(--lm-page);
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4,h5,h6 {
+  color: var(--lm-ink);
+  font-family: "Manrope", "DM Sans", sans-serif;
+  letter-spacing: -.025em;
+}
+a { transition: color .18s ease, background-color .18s ease, border-color .18s ease; }
+::selection { color: #fff; background: #16834b; }
+:focus-visible { outline: 3px solid rgba(22,131,75,.28); outline-offset: 2px; }
+
+/* Public and resident navigation */
+.site-nav {
+  min-height: 76px !important;
+  padding: 7px 0 !important;
+  background: linear-gradient(108deg, #075b32 0%, #087b43 58%, #0a7040 100%) !important;
+  border: 0 !important;
+  box-shadow: 0 6px 22px rgba(5,65,34,.16) !important;
+}
+.site-nav > .container {
+  width: min(1480px, calc(100% - 54px)) !important;
+  max-width: 1480px !important;
+  min-height: 60px;
+  gap: 18px;
+}
+.site-nav .brand-lockup { gap: 12px !important; margin: 0 !important; }
+.site-nav .municipal-logo { width: 54px !important; height: 54px !important; }
+.site-nav .brand-text strong { color: #fff !important; font-size: 14px !important; font-weight: 850; }
+.site-nav .brand-text small { color: rgba(255,255,255,.8) !important; font-size: 8px !important; letter-spacing: 1.2px; }
+.site-nav .navbar-collapse { min-width: 0; }
+.site-nav .navbar-nav { gap: clamp(2px,.35vw,7px) !important; }
+.site-nav .nav-link {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 12px !important;
+  border-radius: 999px !important;
+  color: rgba(255,255,255,.94) !important;
+  font-size: 12.5px !important;
+  font-weight: 750 !important;
+  white-space: nowrap;
+  transition: .2s ease;
+}
+.site-nav .nav-link:hover { color: #fff !important; background: rgba(255,255,255,.14) !important; transform: translateY(-1px); }
+.site-nav .nav-link.active,
+.site-nav .nav-link[aria-current="page"] {
+  color: #075b32 !important;
+  background: #fff !important;
+  box-shadow: 0 4px 13px rgba(0,0,0,.12) !important;
+}
+.site-nav .btn-green,
+.site-nav .btn-green-outline {
+  min-height: 42px;
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+@media(max-width: 991px) {
+  .site-nav > .container { width: calc(100% - 30px) !important; }
+  .site-nav .navbar-collapse {
+    margin-top: 9px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 14px;
+    background: #075b32 !important;
+    box-shadow: 0 12px 24px rgba(0,0,0,.16);
+  }
+  .site-nav .navbar-nav { align-items: stretch !important; }
+  .site-nav .nav-link { justify-content: flex-start; width: 100%; border-radius: 10px !important; }
+}
+@media(max-width: 480px) {
+  .site-nav .municipal-logo { width: 44px !important; height: 44px !important; }
+  .site-nav .brand-text strong { font-size: 10.5px !important; }
+  .site-nav .brand-text small { font-size: 7px !important; }
+}
+
+/* Admin application shell */
+body.admin-layout {
+  min-height: 100vh;
+  color: var(--lm-ink);
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(22,131,75,.055), transparent 28%),
+    #f4f8f5 !important;
+}
+body.admin-layout .admin-topbar {
+  min-height: 72px !important;
+  padding: 8px clamp(16px,2.4vw,34px) !important;
+  background: linear-gradient(108deg,#075b32 0%,#087b43 58%,#0a7040 100%) !important;
+  border: 0 !important;
+  box-shadow: 0 6px 22px rgba(5,65,34,.16) !important;
+}
+body.admin-layout .admin-brand-logo { width: 52px !important; height: 52px !important; }
+body.admin-layout .admin-brand-text strong { color: #fff !important; font-size: 13px !important; }
+body.admin-layout .admin-brand-text small { color: rgba(255,255,255,.76) !important; }
+body.admin-layout .admin-account strong { color: #fff !important; }
+body.admin-layout .admin-account small { color: rgba(255,255,255,.72) !important; }
+body.admin-layout .admin-account-icon {
+  color: #075b32 !important;
+  background: #e9f5ec !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.45);
+}
+body.admin-layout .admin-logout {
+  color: #fff !important;
+  background: rgba(255,255,255,.12) !important;
+  border: 1px solid rgba(255,255,255,.42) !important;
+  border-radius: 10px !important;
+  padding: 9px 15px !important;
+}
+body.admin-layout .admin-logout:hover { color: #075b32 !important; background: #fff !important; }
+body.admin-layout .admin-shell {
+  grid-template-columns: 248px minmax(0,1fr) !important;
+  min-height: calc(100vh - 72px) !important;
+}
+body.admin-layout .admin-sidebar {
+  top: 72px !important;
+  height: calc(100vh - 72px) !important;
+  padding: 22px 13px 17px !important;
+  background: linear-gradient(180deg,#104d30 0%,#0b3f28 100%) !important;
+  box-shadow: inset -1px 0 rgba(255,255,255,.07);
+}
+body.admin-layout .sidebar-heading {
+  color: rgba(220,240,225,.65) !important;
+  padding: 0 13px !important;
+  margin-bottom: 13px !important;
+  font-size: 9px !important;
+  letter-spacing: 1.55px !important;
+}
+body.admin-layout .admin-sidebar-nav { gap: 5px !important; }
+body.admin-layout .admin-sidebar-link {
+  min-height: 43px !important;
+  gap: 11px !important;
+  padding: 10px 12px !important;
+  border: 1px solid transparent;
+  border-radius: 10px !important;
+  color: rgba(255,255,255,.84) !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+}
+body.admin-layout .admin-sidebar-link:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,.10) !important;
+  border-color: rgba(255,255,255,.07);
+  transform: translateX(2px);
+}
+body.admin-layout .admin-sidebar-link.active {
+  color: #0a5832 !important;
+  background: #e8f5eb !important;
+  border-color: rgba(255,255,255,.35) !important;
+  box-shadow: 0 5px 14px rgba(0,0,0,.12);
+  font-weight: 850 !important;
+}
+body.admin-layout .admin-sidebar-link.active .sidebar-icon { color: #16834b !important; }
+body.admin-layout .sidebar-divider { background: rgba(255,255,255,.13) !important; }
+body.admin-layout .sidebar-system-label {
+  border-color: rgba(255,255,255,.14) !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,.045);
+}
+body.admin-layout .admin-main {
+  min-width: 0;
+  padding: clamp(20px,2.1vw,32px) clamp(18px,2.2vw,36px) 42px !important;
+  background: transparent !important;
+}
+body.admin-layout .admin-main > .container,
+body.admin-layout .admin-main > .container-fluid {
+  width: 100%;
+  max-width: 1600px !important;
+  padding-left: 0;
+  padding-right: 0;
+}
+@media(max-width:991px) {
+  body.admin-layout .admin-shell { grid-template-columns: 1fr !important; }
+  body.admin-layout .admin-sidebar {
+    top: 72px !important;
+    height: auto !important;
+    max-height: 92px;
+    padding: 10px 14px !important;
+  }
+  body.admin-layout .admin-main { padding: 22px 18px 34px !important; }
+}
+@media(max-width:576px) {
+  body.admin-layout .admin-topbar { min-height: 64px !important; padding: 7px 12px !important; }
+  body.admin-layout .admin-brand-logo { width: 42px !important; height: 42px !important; }
+  body.admin-layout .admin-brand-text strong { font-size: 10px !important; }
+  body.admin-layout .admin-brand-text small { font-size: 7px !important; }
+  body.admin-layout .admin-account { display: none; }
+  body.admin-layout .admin-sidebar { top: 64px !important; }
+  body.admin-layout .admin-main { padding: 17px 12px 28px !important; }
+}
+
+/* Shared content surfaces: admin, resident and public information pages */
+body.admin-layout .card,
+body.resident-portal-layout .card,
+.hp-home .card,
+.page-hero + .section-pad .card {
+  border: 1px solid var(--lm-line);
+  border-radius: var(--lm-radius);
+  box-shadow: var(--lm-shadow);
+}
+body.admin-layout .card-header,
+body.resident-portal-layout .card-header {
+  background: #fbfdfb;
+  border-bottom: 1px solid var(--lm-line);
+  color: #254c32;
+  font-weight: 800;
+}
+body.admin-layout h1,
+body.admin-layout h2,
+body.admin-layout h3,
+body.resident-portal-layout h1,
+body.resident-portal-layout h2,
+body.resident-portal-layout h3 {
+  color: #193f29;
+}
+body.admin-layout .container > h1,
+body.admin-layout .container-fluid > h1,
+body.admin-layout .admin-main h1 {
+  font-size: clamp(23px,2vw,31px);
+  font-weight: 850;
+  line-height: 1.2;
+}
+body.admin-layout .container > h2,
+body.admin-layout .container-fluid > h2,
+body.admin-layout .admin-main h2 {
+  font-size: clamp(18px,1.45vw,23px);
+  font-weight: 800;
+}
+body.admin-layout .text-muted,
+body.resident-portal-layout .text-muted { color: #77847b !important; }
+
+/* Form controls */
+body.admin-layout .form-control,
+body.admin-layout .form-select,
+body.resident-portal-layout .form-control,
+body.resident-portal-layout .form-select,
+.login-form-container .form-control,
+.register-form-container .form-control,
+.login-form-container .form-select,
+.register-form-container .form-select {
+  min-height: 42px;
+  border: 1px solid #dce7de;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #25352a;
+  box-shadow: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+body.admin-layout textarea.form-control,
+body.resident-portal-layout textarea.form-control,
+.login-form-container textarea.form-control,
+.register-form-container textarea.form-control { min-height: 100px; }
+body.admin-layout .form-control:focus,
+body.admin-layout .form-select:focus,
+body.resident-portal-layout .form-control:focus,
+body.resident-portal-layout .form-select:focus,
+.login-form-container .form-control:focus,
+.register-form-container .form-control:focus,
+.login-form-container .form-select:focus,
+.register-form-container .form-select:focus {
+  border-color: #55a575;
+  box-shadow: 0 0 0 3px rgba(22,131,75,.11);
+}
+body.admin-layout label,
+body.resident-portal-layout label { color: #425247; font-weight: 650; }
+
+/* Buttons */
+body.admin-layout .btn,
+body.resident-portal-layout .btn,
+.login-form-container .btn,
+.register-form-container .btn {
+  border-radius: 9px;
+  font-weight: 750;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+body.admin-layout .btn:hover,
+body.resident-portal-layout .btn:hover,
+.login-form-container .btn:hover,
+.register-form-container .btn:hover { transform: translateY(-1px); }
+body.admin-layout .btn-success,
+body.resident-portal-layout .btn-success,
+body.admin-layout .btn-primary,
+body.resident-portal-layout .btn-primary,
+.login-form-container .btn-success,
+.register-form-container .btn-success {
+  background: #16834b;
+  border-color: #16834b;
+}
+body.admin-layout .btn-success:hover,
+body.resident-portal-layout .btn-success:hover,
+body.admin-layout .btn-primary:hover,
+body.resident-portal-layout .btn-primary:hover {
+  background: #0e6639;
+  border-color: #0e6639;
+}
+
+/* Tables and filter toolbars */
+body.admin-layout .table-responsive,
+body.resident-portal-layout .table-responsive {
+  border: 1px solid var(--lm-line);
+  border-radius: 13px;
+  background: #fff;
+}
+body.admin-layout table.table,
+body.resident-portal-layout table.table {
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+body.admin-layout .table thead th,
+body.resident-portal-layout .table thead th {
+  padding: 13px 14px;
+  color: #5b6d60;
+  background: #f3f8f4;
+  border-bottom: 1px solid #e1ebe3;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .55px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.admin-layout .table tbody td,
+body.resident-portal-layout .table tbody td {
+  padding: 13px 14px;
+  color: #435047;
+  border-color: #edf2ee;
+  font-size: 12px;
+}
+body.admin-layout .table tbody tr:hover,
+body.resident-portal-layout .table tbody tr:hover { background: #f8fcf9; }
+body.admin-layout .pagination .page-link,
+body.resident-portal-layout .pagination .page-link {
+  border-color: #e0e9e2;
+  color: #286b42;
+  border-radius: 8px;
+  margin: 0 2px;
+}
+body.admin-layout .pagination .active .page-link,
+body.resident-portal-layout .pagination .active .page-link {
+  color: #fff;
+  background: #16834b;
+  border-color: #16834b;
+}
+body.admin-layout .badge,
+body.resident-portal-layout .badge { font-weight: 750; letter-spacing: .1px; }
+
+/* Common admin page modules */
+body.admin-layout .incident-reports-page,
+body.admin-layout .incident-statistics-page,
+body.admin-layout .activity-page,
+body.admin-layout .incident-details-container {
+  color: var(--lm-ink);
+  background: transparent !important;
+}
+body.admin-layout .incident-reports-page .card,
+body.admin-layout .incident-statistics-page .card,
+body.admin-layout .activity-page .card,
+body.admin-layout .incident-details-container .card,
+body.admin-layout .admin-main .panel,
+body.admin-layout .admin-main .content-card,
+body.admin-layout .admin-main .stat-card,
+body.admin-layout .admin-main .stat-card-modern {
+  border: 1px solid var(--lm-line);
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(20,65,38,.055);
+}
+body.admin-layout .admin-main .alert { border-radius: 11px; border-width: 1px; }
+body.admin-layout .admin-main .form-label { font-size: 12px; font-weight: 750; }
+body.admin-layout .admin-main .btn-sm { border-radius: 8px; font-weight: 750; }
+body.admin-layout .admin-main .dropdown-menu {
+  border: 1px solid var(--lm-line);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(20,65,38,.12);
+  padding: 7px;
+}
+body.admin-layout .admin-main .dropdown-item { border-radius: 7px; font-size: 12px; padding: 8px 10px; }
+
+/* Resident portal refinement */
+body.resident-portal-layout {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(22,131,75,.055), transparent 28%),
+    #f5f8f5 !important;
+}
+body.resident-portal-layout main,
+body.resident-portal-layout .resident-dashboard,
+body.resident-portal-layout .profile-page,
+body.resident-portal-layout .notification-page,
+body.resident-portal-layout .tracking-container,
+body.resident-portal-layout .report-section {
+  background: transparent !important;
+}
+body.resident-portal-layout .resident-dashboard,
+body.resident-portal-layout .profile-page,
+body.resident-portal-layout .notification-page,
+body.resident-portal-layout .tracking-container {
+  padding-top: clamp(22px,2.6vw,36px);
+  padding-bottom: 36px;
+}
+body.resident-portal-layout .resident-dashboard .container,
+body.resident-portal-layout .profile-page .container,
+body.resident-portal-layout .notification-page,
+body.resident-portal-layout .tracking-container {
+  max-width: 1320px;
+}
+body.resident-portal-layout .dashboard-welcome,
+body.resident-portal-layout .profile-summary,
+body.resident-portal-layout .profile-card,
+body.resident-portal-layout .notification-card,
+body.resident-portal-layout .tracking-card,
+body.resident-portal-layout .report-form-card,
+body.resident-portal-layout .report-side-card {
+  border: 1px solid var(--lm-line);
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(20,65,38,.055);
+}
+body.resident-portal-layout .dashboard-welcome {
+  background: linear-gradient(120deg,#fff 0%,#f8fcf8 72%,#edf7ef 100%);
+}
+
+/* Authentication pages */
+body:has(.login-form-container),
+body:has(.register-form-container) {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(22,131,75,.12), transparent 27%),
+    radial-gradient(circle at 88% 84%, rgba(22,131,75,.09), transparent 30%),
+    #f3f8f4 !important;
+}
+.login-form-container,
+.register-form-container {
+  border: 1px solid rgba(218,232,221,.9);
+  border-radius: 20px;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 20px 55px rgba(18,74,40,.10);
+  backdrop-filter: blur(12px);
+}
+.login-form-container h1,
+.login-form-container h2,
+.register-form-container h1,
+.register-form-container h2 { color: #16472c; font-weight: 850; }
+.login-form-container .btn,
+.register-form-container .btn { min-height: 45px; }
+.login-form-container a,
+.register-form-container a { color: #16834b; font-weight: 700; }
+
+/* Public information and footer */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(42px,6vw,76px) 0 !important;
+  background: linear-gradient(115deg,#075b32,#16834b) !important;
+  color: #fff;
+}
+.page-hero h1,.page-hero h2,.page-hero p { color: #fff !important; }
+.section-pad { padding: clamp(36px,5vw,66px) 0 !important; }
+.topic-grid > *,
+.hp-purpose-box,
+.hp-mission-card {
+  border-radius: 14px;
+}
+.site-footer {
+  background: linear-gradient(120deg,#0b3f28,#075b32) !important;
+  color: rgba(255,255,255,.82);
+}
+.site-footer h1,.site-footer h2,.site-footer h3,.site-footer strong { color: #fff; }
+
+/* Keep map canvases and interactive widgets within their cards */
+body.admin-layout .leaflet-container,
+body.resident-portal-layout .leaflet-container,
+body.admin-layout #map,
+body.resident-portal-layout #map {
+  border-radius: 13px;
+  overflow: hidden;
+}
+img { max-width: 100%; }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

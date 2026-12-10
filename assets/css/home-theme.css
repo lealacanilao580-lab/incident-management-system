@@ -1,0 +1,179 @@
+/* =========================================================
+   LEMERY INCIDENT MONITORING SYSTEM — HOME PAGE NIGHT MODE
+   Home-page-only dark palette. Loaded by index.php after home.css.
+   (The toggle itself lives in theme-toggle.css; the other pages
+   get their dark look from portal-dark.css.)
+
+   Night mode is switched with  <html data-hp-theme="dark">
+   ========================================================= */
+
+/* =========================================================
+   NIGHT MODE
+   ========================================================= */
+html[data-hp-theme="dark"] { color-scheme: dark; background: #0B120E; }
+html[data-hp-theme="dark"] body { background: #0B120E; color: #B8C7BC; }
+
+html[data-hp-theme="dark"] .hp-home {
+    --hp-white: #0E1712;
+    --hp-g50:   #111C16;
+    --hp-g100:  #1A2B21;
+    --hp-g200:  #2B4034;
+    --hp-ink:   #EAF3EC;
+    --hp-text:  #B8C7BC;
+    --hp-muted: #8FA194;
+    --hp-line:  #233328;
+    --hp-acc:   #67D096;                 /* readable accent text on dark */
+    --hp-shadow-sm: 0 4px 14px rgba(0,0,0,.35);
+    --hp-shadow:    0 14px 36px rgba(0,0,0,.45);
+    --hp-shadow-lg: 0 26px 60px rgba(0,0,0,.55);
+    --hp-dot: rgba(103, 208, 150, .14);
+    --hp-orb-g: rgba(63, 170, 108, .13);
+    --hp-orb-y: rgba(215, 184, 63, .10);
+    background: #0E1712;
+}
+
+/* ----- navbar ----- */
+html[data-hp-theme="dark"] .site-nav {
+    background: rgba(12,20,15,.90) !important; border-bottom-color: #22332A;
+}
+html[data-hp-theme="dark"] .site-nav.hp-nav-scrolled { box-shadow: 0 8px 26px rgba(0,0,0,.5); }
+html[data-hp-theme="dark"] .site-nav .brand-text strong { color: #E6F2E8 !important; }
+html[data-hp-theme="dark"] .site-nav .brand-text small  { color: #8FA194 !important; }
+html[data-hp-theme="dark"] .site-nav .nav-link { color: #B3C3B7 !important; }
+html[data-hp-theme="dark"] .site-nav .nav-link:hover,
+html[data-hp-theme="dark"] .site-nav .nav-link.active { color: #67D096 !important; }
+html[data-hp-theme="dark"] .site-nav .nav-link::after { background: #67D096; }
+html[data-hp-theme="dark"] .site-nav .navbar-toggler { border-color: #2B4034; }
+html[data-hp-theme="dark"] .site-nav .navbar-toggler:focus { box-shadow: 0 0 0 3px rgba(103,208,150,.35); }
+html[data-hp-theme="dark"] .site-nav .navbar-toggler-icon { filter: invert(1) brightness(1.4); }
+html[data-hp-theme="dark"] .site-nav .btn-green-outline { color: #67D096; border-color: #3E6B50; background: transparent; }
+html[data-hp-theme="dark"] .site-nav .btn-green-outline:hover { color: #0B120E; background: #67D096; border-color: #67D096; }
+@media (max-width: 991px) {
+    html[data-hp-theme="dark"] .site-nav .navbar-collapse { background: #0F1913; }
+}
+
+/* ----- alert bar ----- */
+html[data-hp-theme="dark"] .hp-alertbar { color: #EAD98D; background: linear-gradient(90deg, #2A2410, #332B12); border-bottom-color: #4A3F18; }
+html[data-hp-theme="dark"] .hp-alertbar a { color: #F5E39A; }
+html[data-hp-theme="dark"] .hp-alertbar a:hover { color: #fff; }
+html[data-hp-theme="dark"] .hp-alertbar .hp-ic { color: #E8C94A; }
+
+/* ----- dark-green sections get deeper, calmer greens ----- */
+html[data-hp-theme="dark"] .hp-hero {
+    background: linear-gradient(125deg, #050E08 0%, #0B2415 55%, #0F301D 100%);
+}
+html[data-hp-theme="dark"] .hp-blob { opacity: .28; }
+html[data-hp-theme="dark"] .hp-blob.b2 { opacity: .14; }
+html[data-hp-theme="dark"] .hp-mission {
+    background: radial-gradient(circle at 88% 10%, rgba(215,184,63,.10), transparent 26%),
+                linear-gradient(125deg, #07120B 0%, #0C2616 55%, #123420 100%);
+}
+html[data-hp-theme="dark"] .hp-band {
+    background: radial-gradient(circle at 92% 10%, rgba(215,184,63,.10), transparent 30%),
+                linear-gradient(125deg, #0A1A10, #0F2A19 55%, #174229);
+    box-shadow: 0 20px 44px rgba(0,0,0,.45);
+}
+html[data-hp-theme="dark"] .hp-cta {
+    background: radial-gradient(circle at 85% 10%, rgba(215,184,63,.10), transparent 28%),
+                linear-gradient(125deg, #050E08, #0B2415 55%, #123420);
+}
+html[data-hp-theme="dark"] .hp-life { box-shadow: 0 30px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14); }
+html[data-hp-theme="dark"] .hp-life-steps .dot { background: #0E2A19; }
+
+/* ----- light sections -> dark surfaces ----- */
+html[data-hp-theme="dark"] .hp-about    { background: linear-gradient(180deg, #0E1712 0%, #0F1914 100%); }
+html[data-hp-theme="dark"] .hp-how      { background: linear-gradient(180deg, #0F1A14 0%, #0C140F 100%); }
+html[data-hp-theme="dark"] .hp-features { background: linear-gradient(180deg, #111812 0%, #0E1510 100%); }
+html[data-hp-theme="dark"] .hp-why      { background: linear-gradient(180deg, #0E1712 0%, #0F1914 100%); }
+html[data-hp-theme="dark"] .hp-scope    { background: linear-gradient(180deg, #0F1A14 0%, #0C140F 100%); }
+html[data-hp-theme="dark"] .hp-contacts { background: linear-gradient(120deg, #0D1610 0%, #11170F 100%); }
+html[data-hp-theme="dark"] .hp-follow   { background: linear-gradient(180deg, #0E1712 0%, #0B120E 100%); }
+
+/* text accents (were --hp-g500 on white; too dim on dark) */
+html[data-hp-theme="dark"] .hp-kicker { color: var(--hp-acc); border-color: #2B4034; background: #12201A; }
+html[data-hp-theme="dark"] .hp-kicker::before { background: var(--hp-acc); }
+html[data-hp-theme="dark"] .hp-cta .hp-kicker { color: #0B2415; background: #EBDDA2; }
+html[data-hp-theme="dark"] .hp-cta .hp-kicker::before { background: #1F6339; }
+html[data-hp-theme="dark"] .hp-hl { color: var(--hp-acc); }
+html[data-hp-theme="dark"] .hp-point-ico,
+html[data-hp-theme="dark"] .hp-fcard-ico,
+html[data-hp-theme="dark"] .hp-tag,
+html[data-hp-theme="dark"] .hp-tag .hp-ic,
+html[data-hp-theme="dark"] .hp-call { color: var(--hp-acc); }
+html[data-hp-theme="dark"] .hp-fcard:hover .hp-fcard-ico { color: #fff; }
+html[data-hp-theme="dark"] .hp-tag:hover, html[data-hp-theme="dark"] .hp-tag:hover .hp-ic { color: #fff; }
+html[data-hp-theme="dark"] .hp-call:hover { color: #fff; }
+html[data-hp-theme="dark"] .hp-step small { color: #E0C45A; }
+
+/* cards that used literal #fff */
+html[data-hp-theme="dark"] .hp-quick-card,
+html[data-hp-theme="dark"] .hp-fcard,
+html[data-hp-theme="dark"] .hp-hotline,
+html[data-hp-theme="dark"] .hp-tag,
+html[data-hp-theme="dark"] .hp-chip,
+html[data-hp-theme="dark"] .hp-copy,
+html[data-hp-theme="dark"] .hp-search input { background: #14201A; border-color: #243529; }
+html[data-hp-theme="dark"] .hp-quick-card:hover { border-color: #2F4A3A; box-shadow: 0 22px 44px rgba(0,0,0,.5); }
+html[data-hp-theme="dark"] .hp-quick-card span,
+html[data-hp-theme="dark"] .hp-hotline-type { color: var(--hp-muted); }
+html[data-hp-theme="dark"] .hp-point { background: #121D17; }
+html[data-hp-theme="dark"] .hp-point:hover { background: #17251D; border-color: #2B4034; }
+html[data-hp-theme="dark"] .hp-check { background: #121D17; }
+html[data-hp-theme="dark"] .hp-check:hover { background: #17251D; }
+html[data-hp-theme="dark"] .hp-fu { background: linear-gradient(150deg, #14201A, #101A15); }
+html[data-hp-theme="dark"] .hp-fcard-no { color: #25382C; }
+html[data-hp-theme="dark"] .hp-fcard::before { background: radial-gradient(320px circle at var(--mx) var(--my), rgba(103,208,150,.10), transparent 60%); }
+html[data-hp-theme="dark"] .hp-chip { color: var(--hp-text); }
+html[data-hp-theme="dark"] .hp-chip:hover { color: var(--hp-acc); border-color: var(--hp-acc); }
+html[data-hp-theme="dark"] .hp-chip.on { color: #fff; background: #2A8650; border-color: #2A8650; }
+html[data-hp-theme="dark"] .hp-copy:hover { color: var(--hp-acc); border-color: var(--hp-acc); }
+html[data-hp-theme="dark"] .hp-copy.ok { color: #fff; background: #2A8650; border-color: #2A8650; }
+html[data-hp-theme="dark"] .hp-search input:focus { border-color: var(--hp-acc); box-shadow: 0 0 0 4px rgba(103,208,150,.16); }
+html[data-hp-theme="dark"] .hp-search input::placeholder { color: #6E8174; }
+html[data-hp-theme="dark"] .hp-hotline:hover { border-color: #2F4A3A; }
+
+/* mission cards (cream) */
+html[data-hp-theme="dark"] .hp-mcard { background: #14201A; box-shadow: 0 20px 44px rgba(0,0,0,.45); }
+html[data-hp-theme="dark"] .hp-mcard:hover { box-shadow: 0 30px 56px rgba(0,0,0,.6); }
+html[data-hp-theme="dark"] .hp-mcard::after { border-color: rgba(103,208,150,.06); }
+
+/* photos & carousel frames */
+html[data-hp-theme="dark"] .hp-photo-main,
+html[data-hp-theme="dark"] .hp-carousel { border-color: #14201A; background: #14201A; }
+html[data-hp-theme="dark"] .hp-photo-deco { border-color: #2B4034; }
+html[data-hp-theme="dark"] .hp-photo-chip { color: #E6F2E8; background: #14201A; box-shadow: 0 14px 36px rgba(0,0,0,.5); }
+html[data-hp-theme="dark"] .hp-photo-main img,
+html[data-hp-theme="dark"] .hp-slide img { filter: brightness(.88) contrast(1.03); }
+
+/* steps */
+html[data-hp-theme="dark"] .hp-step-num { border-color: #0F1A14; }
+html[data-hp-theme="dark"] .hp-steps::before { background: repeating-linear-gradient(90deg, #2B4034 0 10px, transparent 10px 20px); }
+
+/* scope panel + callouts */
+html[data-hp-theme="dark"] .hp-scope-panel {
+    border-color: #2B4034;
+    background: radial-gradient(circle at 95% 8%, rgba(215,184,63,.10), transparent 24%), linear-gradient(120deg, #13211A, #171E14);
+}
+html[data-hp-theme="dark"] .hp-note { color: #E3D49A; background: rgba(255,255,255,.04); }
+html[data-hp-theme="dark"] .hp-note .hp-ic { color: #E8C94A; }
+html[data-hp-theme="dark"] .hp-urgent { color: #E5B8B2; background: #2A1B1A; border-color: #4A2B28; border-left-color: #E8C94A; }
+html[data-hp-theme="dark"] .hp-urgent strong { color: #FFB4AA; }
+html[data-hp-theme="dark"] .hp-urgent .hp-ic { color: #FF8C80; }
+
+/* misc */
+html[data-hp-theme="dark"] .hp-top { background: #2A8650; box-shadow: 0 12px 26px rgba(0,0,0,.5); }
+html[data-hp-theme="dark"] .hp-toast { background: #1F3A2B; }
+html[data-hp-theme="dark"] .hp-empty { color: var(--hp-muted); }
+html[data-hp-theme="dark"] .hp-hotline[data-cat="emergency"] { --cat: #E8736C; }
+
+/* ----- footer ----- */
+html[data-hp-theme="dark"] .site-footer { background: linear-gradient(120deg, #07100A 0%, #0B1D12 55%, #0F2718 100%); }
+
+/* scrollbar + selection polish */
+html[data-hp-theme="dark"] { scrollbar-color: #2B4034 #0B120E; }
+html[data-hp-theme="dark"] ::selection { background: #2A8650; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+    .hp-theme-toggle, .hp-tt-knob, .hp-tt-track, .hp-tt-track::before, .hp-tt-cloud, .hp-tt-stars i,
+    .hp-tt-knob::before, .hp-tt-knob::after { transition-duration: .01ms !important; animation: none !important; }
+}

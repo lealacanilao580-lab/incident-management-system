@@ -1,0 +1,217 @@
+
+/* =========================================================
+   RESIDENT PORTAL UI REFRESH
+   Presentation-only overrides. Existing PHP workflows,
+   database queries, validation and form actions are retained.
+========================================================= */
+body.resident-portal-layout {
+  --resident-green: #245c35;
+  --resident-green-dark: #173f29;
+  --resident-green-soft: #edf5ee;
+  --resident-gold: #e8c94a;
+  --resident-ink: #243229;
+  --resident-muted: #718078;
+  --resident-line: #e2eae3;
+  background: #f5f8f5 !important;
+  color: var(--resident-ink);
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+body.resident-portal-layout main { min-height: calc(100vh - 76px); }
+body.resident-portal-layout .site-nav {
+  min-height: 78px;
+  background: rgba(255,255,255,.97) !important;
+  border-bottom: 1px solid var(--resident-line);
+  box-shadow: 0 4px 18px rgba(28,65,39,.045);
+  backdrop-filter: blur(12px);
+}
+body.resident-portal-layout .site-nav .container { max-width: 1240px; }
+body.resident-portal-layout .brand-lockup { gap: 11px; }
+body.resident-portal-layout .municipal-logo {
+  width: 49px; height: 49px; object-fit: contain;
+}
+body.resident-portal-layout .brand-text strong {
+  color: var(--resident-green-dark); font-size: 12px; letter-spacing: .35px;
+}
+body.resident-portal-layout .brand-text small {
+  color: #7b887e; font-size: 9px; letter-spacing: 1.15px;
+}
+body.resident-portal-layout .site-nav .nav-link {
+  color: #536258 !important; font-size: 12px; font-weight: 700;
+  padding: 10px 13px !important; border-radius: 9px; transition: .18s ease;
+}
+body.resident-portal-layout .site-nav .nav-link:hover,
+body.resident-portal-layout .site-nav .nav-link.active {
+  color: var(--resident-green) !important; background: var(--resident-green-soft);
+}
+body.resident-portal-layout .notification-count {
+  background: #c4473d; box-shadow: 0 0 0 2px #fff;
+}
+body.resident-portal-layout .btn-green,
+body.resident-portal-layout .report-tool-btn {
+  background: var(--resident-green) !important; border-color: var(--resident-green) !important;
+  color: #fff !important; border-radius: 9px !important; font-weight: 700;
+  box-shadow: 0 3px 8px rgba(36,92,53,.12);
+}
+body.resident-portal-layout .btn-green:hover,
+body.resident-portal-layout .report-tool-btn:hover {
+  background: #19472b !important; border-color: #19472b !important;
+  transform: translateY(-1px);
+}
+body.resident-portal-layout .btn-green-outline {
+  border-radius: 9px !important; font-weight: 700;
+}
+body.resident-portal-layout .resident-dashboard,
+body.resident-portal-layout .profile-page,
+body.resident-portal-layout .notification-page,
+body.resident-portal-layout .tracking-container,
+body.resident-portal-layout .report-section {
+  background: #f5f8f5;
+}
+body.resident-portal-layout .resident-dashboard .container,
+body.resident-portal-layout .profile-page .container { max-width: 1180px; }
+body.resident-portal-layout .dashboard-welcome {
+  display:flex; align-items:center; justify-content:space-between; gap:22px;
+  padding: 27px 30px; border:1px solid #dce8de; border-radius:17px;
+  background: linear-gradient(115deg,#fff 0%,#f7fbf7 72%,#edf5ee 100%);
+  box-shadow: 0 8px 24px rgba(28,65,39,.045);
+}
+body.resident-portal-layout .eyebrow {
+  color:#39764a; font-size:10px; font-weight:800; letter-spacing:1.8px;
+}
+body.resident-portal-layout .dashboard-welcome h1 {
+  margin:7px 0 8px; color:var(--resident-green-dark);
+  font-family:'Manrope',sans-serif; font-size:clamp(24px,3vw,32px);
+  font-weight:800; line-height:1.2;
+}
+body.resident-portal-layout .dashboard-welcome p {
+  margin:0; color:var(--resident-muted); font-size:13px; line-height:1.65;
+}
+body.resident-portal-layout .dashboard-welcome > .btn {
+  min-height:44px; padding:12px 18px; white-space:nowrap;
+}
+body.resident-portal-layout .dashboard-stat-card {
+  height:100%; min-height:132px; padding:21px 23px;
+  border:1px solid var(--resident-line); border-radius:14px;
+  background:#fff; box-shadow:0 5px 18px rgba(28,65,39,.04);
+  position:relative; overflow:hidden;
+}
+body.resident-portal-layout .dashboard-stat-card:after {
+  content:""; position:absolute; right:-22px; top:-28px; width:92px; height:92px;
+  border-radius:50%; background:#edf5ee;
+}
+body.resident-portal-layout .dashboard-stat-card.pending-stat:after { background:#fff5df; }
+body.resident-portal-layout .dashboard-stat-card.resolved-stat:after { background:#e8f5ed; }
+body.resident-portal-layout .stat-label {
+  color:#758178; font-size:10px; font-weight:800; letter-spacing:1.1px;
+}
+body.resident-portal-layout .dashboard-stat-card h2 {
+  position:relative; z-index:1; margin:9px 0 2px;
+  color:var(--resident-green-dark); font-family:'Manrope',sans-serif;
+  font-size:32px; font-weight:800;
+}
+body.resident-portal-layout .dashboard-stat-card p {
+  margin:0; color:#849087; font-size:11px;
+}
+body.resident-portal-layout .report-history-section {
+  margin-top:28px; padding:25px 26px;
+  border:1px solid var(--resident-line); border-radius:16px;
+  background:#fff; box-shadow:0 6px 22px rgba(28,65,39,.04);
+}
+body.resident-portal-layout .history-heading {
+  display:flex; align-items:center; justify-content:space-between; gap:15px;
+}
+body.resident-portal-layout .history-heading h2 {
+  margin:0 0 5px; color:var(--resident-green-dark);
+  font-family:'Manrope',sans-serif; font-size:20px; font-weight:800;
+}
+body.resident-portal-layout .history-heading p {
+  margin:0; color:var(--resident-muted); font-size:12px;
+}
+body.resident-portal-layout .report-tools { margin:20px 0 14px; }
+body.resident-portal-layout .report-search-form .form-control,
+body.resident-portal-layout .report-search-form .form-select {
+  border-color:#dce7dd; border-radius:9px; min-height:43px;
+}
+body.resident-portal-layout .report-table {
+  margin:10px 0 0; vertical-align:middle; font-size:12px;
+}
+body.resident-portal-layout .report-table thead th {
+  padding:13px 12px; background:#f4f8f4; color:#657469;
+  border-bottom:1px solid #e3ebe4; font-size:9px;
+  font-weight:800; letter-spacing:.65px; white-space:nowrap;
+}
+body.resident-portal-layout .report-table tbody td {
+  padding:14px 12px; color:#46554a; border-color:#edf1ed;
+}
+body.resident-portal-layout .report-table tbody tr:hover { background:#fafcfa; }
+body.resident-portal-layout .report-table td:first-child strong { color:#245c35; }
+body.resident-portal-layout .report-table .btn { white-space:nowrap; font-size:11px; }
+body.resident-portal-layout .report-results-note { margin:0 0 8px; }
+body.resident-portal-layout .empty-reports,
+body.resident-portal-layout .empty-notifications {
+  padding:45px 22px; border:1px dashed #cbdacD; border-radius:13px;
+  background:#fbfdfb; text-align:center;
+}
+body.resident-portal-layout .empty-icon {
+  width:48px; height:48px; margin:0 auto 13px; display:grid; place-items:center;
+  border-radius:14px; background:#eaf3eb; color:#287342; font-size:25px;
+}
+body.resident-portal-layout .empty-reports h3,
+body.resident-portal-layout .empty-notifications h4 { color:#244b30; font-weight:800; }
+body.resident-portal-layout .empty-reports p { color:#758178; font-size:13px; }
+body.resident-portal-layout .profile-page,
+body.resident-portal-layout .notification-page,
+body.resident-portal-layout .tracking-container { max-width:1180px; }
+body.resident-portal-layout .profile-summary,
+body.resident-portal-layout .profile-card,
+body.resident-portal-layout .notification-card,
+body.resident-portal-layout .tracking-card {
+  border-color:var(--resident-line); border-radius:14px;
+  box-shadow:0 6px 20px rgba(28,65,39,.045);
+}
+body.resident-portal-layout .notification-page { margin-top:34px; margin-bottom:45px; }
+body.resident-portal-layout .notification-heading h1,
+body.resident-portal-layout .tracking-heading h2 { color:var(--resident-green-dark); font-family:'Manrope',sans-serif; }
+body.resident-portal-layout .notification-card { padding:21px 23px; }
+body.resident-portal-layout .notification-card.unread {
+  border-left:4px solid #347a45; background:#f7fbf7;
+}
+body.resident-portal-layout .notification-content h5 { color:#263d2c; }
+body.resident-portal-layout .notification-type { background:#edf5ee; color:#286b3d; }
+body.resident-portal-layout .notification-actions .btn { border-radius:8px; }
+body.resident-portal-layout .tracking-container { margin-top:32px; }
+body.resident-portal-layout .tracking-card { padding:25px; }
+body.resident-portal-layout .tracking-card h5 { color:#214a2e; }
+body.resident-portal-layout .team-card { border-color:#e2eae3; border-radius:11px; background:#fbfdfb; }
+body.resident-portal-layout .timeline { border-left-color:#cbdccf; }
+body.resident-portal-layout .timeline-dot { background:#347a45; box-shadow:0 0 0 2px #347a45; }
+body.resident-portal-layout .report-section { padding-top:32px !important; }
+body.resident-portal-layout .report-form-card,
+body.resident-portal-layout .report-side-card {
+  border-color:var(--resident-line); border-radius:15px;
+  box-shadow:0 7px 22px rgba(28,65,39,.045);
+}
+body.resident-portal-layout .report-form-card { padding:27px; }
+body.resident-portal-layout .report-side-card { border-radius:14px; }
+body.resident-portal-layout .incident-form .form-control,
+body.resident-portal-layout .profile-card .form-control {
+  border-color:#dce7dd; border-radius:9px;
+}
+body.resident-portal-layout .incident-form .form-control:focus,
+body.resident-portal-layout .profile-card .form-control:focus {
+  border-color:#398653; box-shadow:0 0 0 3px rgba(40,122,70,.10);
+}
+body.resident-portal-layout .alert { border-radius:10px; }
+@media(max-width:767px) {
+  body.resident-portal-layout .site-nav { min-height:68px; }
+  body.resident-portal-layout .dashboard-welcome { align-items:flex-start; flex-direction:column; padding:21px; }
+  body.resident-portal-layout .dashboard-welcome > .btn { width:100%; }
+  body.resident-portal-layout .report-history-section { padding:19px 15px; }
+  body.resident-portal-layout .history-heading { align-items:flex-start; flex-direction:column; }
+  body.resident-portal-layout .history-heading > .btn { width:100%; }
+  body.resident-portal-layout .notification-page { margin-top:24px; }
+  body.resident-portal-layout .notification-card { padding:17px; }
+  body.resident-portal-layout .tracking-card,
+  body.resident-portal-layout .report-form-card { padding:18px; }
+  body.resident-portal-layout .report-side-card { position:static; }
+}

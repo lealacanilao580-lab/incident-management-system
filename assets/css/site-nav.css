@@ -1,0 +1,55 @@
+/* =========================================================
+   SHARED SITE NAVBAR
+   One header for every non-admin page: Home, About, and the
+   logged-in resident portal. Loaded by includes/header.php.
+   (This used to live at the bottom of home.css, which is why
+   resident pages looked different from the home page.)
+   ========================================================= */
+.site-nav {
+    min-height: 78px;
+    padding: 8px 0 !important;
+    background: rgba(255,255,255,.94) !important;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #E5EAE5;
+    transition: box-shadow .3s;
+}
+.site-nav.hp-nav-scrolled { box-shadow: 0 8px 26px rgba(20,60,38,.10); }
+
+.site-nav .municipal-logo { width: 58px; height: 58px; }
+.site-nav .brand-text strong { color: #17452D !important; }
+
+.site-nav .nav-link {
+    position: relative;
+    color: #45564A !important;
+    font-weight: 600;
+}
+.site-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 14px; right: 14px; bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: #287A46;
+    transform: scaleX(0);
+    transition: transform .3s cubic-bezier(.22, .8, .24, 1);
+}
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active { color: #287A46 !important; }
+.site-nav .nav-link:hover::after,
+.site-nav .nav-link.active::after { transform: scaleX(1); }
+
+/* Resident extras: keep the bell + count badge on one line, and
+   make the Log Out button sit comfortably next to the links. */
+.site-nav .notification-nav-link { white-space: nowrap; }
+.site-nav .btn-green-outline { padding: 9px 18px; font-size: 14px; }
+
+/* Collapsed (mobile) menu */
+@media (max-width: 991.98px) {
+    .site-nav .navbar-collapse {
+        margin-top: 8px;
+        padding: 8px 0 12px;
+        border-top: 1px solid #E5EAE5;
+    }
+    .site-nav .nav-link::after { left: 0; right: auto; width: 28px; bottom: 6px; }
+    .site-nav .btn-green-outline { margin-top: 6px; }
+}

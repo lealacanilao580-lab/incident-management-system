@@ -1,0 +1,127 @@
+/* =========================================================
+   LEMERY INCIDENT MONITORING SYSTEM — DAY / NIGHT TOGGLE
+   The navbar switch + circular reveal. Loaded on every
+   non-admin page by includes/header.php.
+
+   Night mode is switched with  <html data-hp-theme="dark">
+   (a separate attribute from the older [data-theme] rules in
+   style.css, so the two can never fight each other).
+   ========================================================= */
+
+/* ---------- Page-wide circular reveal (View Transitions API) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* Fallback for browsers without View Transitions: soft cross-fade of colours */
+html.hp-theming *,
+html.hp-theming *::before,
+html.hp-theming *::after {
+    transition: background-color .5s ease, color .5s ease, border-color .5s ease,
+                box-shadow .5s ease, fill .5s ease, stroke .5s ease !important;
+}
+
+/* =========================================================
+   THEME TOGGLE  (day  <->  night)
+   ========================================================= */
+.hp-theme-toggle {
+    --w: 66px; --h: 34px; --k: 26px; --pad: 4px;
+    position: relative; flex-shrink: 0; order: 2;
+    width: var(--w); height: var(--h); padding: 0; margin-left: auto;
+    border: 0; border-radius: 999px; cursor: pointer;
+    background: transparent; -webkit-tap-highlight-color: transparent;
+    transition: transform .25s cubic-bezier(.22,.8,.24,1);
+}
+.hp-theme-toggle:hover  { transform: scale(1.06); }
+.hp-theme-toggle:active { transform: scale(.94); }
+.hp-theme-toggle:focus-visible { outline: 3px solid rgba(40,122,70,.4); outline-offset: 3px; }
+
+/* sky track */
+.hp-tt-track {
+    position: absolute; inset: 0; overflow: hidden; border-radius: 999px;
+    background: linear-gradient(135deg, #8ED1F5 0%, #C6E9FA 100%);
+    box-shadow: inset 0 2px 6px rgba(20,60,90,.28), 0 0 0 1px rgba(20,60,90,.10);
+    transition: background .6s ease, box-shadow .6s ease;
+}
+.hp-tt-track::before {              /* night sky layer fades in over the day sky */
+    content: ""; position: absolute; inset: 0; opacity: 0;
+    background: linear-gradient(135deg, #0F1B2D 0%, #1F3350 100%);
+    transition: opacity .6s ease;
+}
+
+/* clouds (day) */
+.hp-tt-cloud {
+    position: absolute; right: 8px; bottom: 6px; width: 20px; height: 8px; border-radius: 8px;
+    background: #fff; opacity: .95;
+    box-shadow: -8px -4px 0 -1px #fff, 5px -5px 0 -2px #fff;
+    transition: transform .6s cubic-bezier(.22,.8,.24,1), opacity .4s ease;
+}
+/* stars (night) */
+.hp-tt-stars { position: absolute; inset: 0; }
+.hp-tt-stars i {
+    position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff;
+    opacity: 0; transform: scale(.2);
+    transition: opacity .5s ease, transform .6s cubic-bezier(.22,.8,.24,1);
+}
+.hp-tt-stars i:nth-child(1) { left: 14px; top: 8px;  }
+.hp-tt-stars i:nth-child(2) { left: 25px; top: 21px; width: 2px; height: 2px; }
+.hp-tt-stars i:nth-child(3) { left: 33px; top: 10px; width: 2px; height: 2px; }
+
+/* sun / moon knob */
+.hp-tt-knob {
+    position: absolute; top: var(--pad); left: var(--pad);
+    width: var(--k); height: var(--k); border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFE58A, #F7BE2D 70%);
+    box-shadow: 0 0 0 4px rgba(255,214,90,.28), 0 2px 8px rgba(160,110,0,.45);
+    transition: transform .6s cubic-bezier(.68,-.35,.27,1.35), background .6s ease, box-shadow .6s ease;
+}
+.hp-tt-knob::before, .hp-tt-knob::after {   /* craters */
+    content: ""; position: absolute; border-radius: 50%; background: rgba(120,135,160,.45);
+    opacity: 0; transform: scale(.3); transition: opacity .45s ease, transform .55s cubic-bezier(.22,.8,.24,1);
+}
+.hp-tt-knob::before { width: 7px; height: 7px; left: 14px; top: 5px; }
+.hp-tt-knob::after  { width: 5px; height: 5px; left: 6px; top: 14px; }
+
+/* night state */
+html[data-hp-theme="dark"] .hp-tt-track::before { opacity: 1; }
+html[data-hp-theme="dark"] .hp-tt-track { box-shadow: inset 0 2px 6px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.14); }
+html[data-hp-theme="dark"] .hp-tt-knob {
+    transform: translateX(calc(var(--w) - var(--k) - var(--pad) * 2));
+    background: radial-gradient(circle at 35% 30%, #FFFFFF, #D5DDEA 75%);
+    box-shadow: 0 0 0 4px rgba(200,215,240,.14), 0 0 14px rgba(200,215,240,.45);
+}
+html[data-hp-theme="dark"] .hp-tt-knob::before,
+html[data-hp-theme="dark"] .hp-tt-knob::after { opacity: 1; transform: scale(1); transition-delay: .2s; }
+html[data-hp-theme="dark"] .hp-tt-cloud { transform: translateY(18px); opacity: 0; }
+html[data-hp-theme="dark"] .hp-tt-stars i { opacity: .95; transform: scale(1); animation: hpTwinkle 3s ease-in-out infinite; }
+html[data-hp-theme="dark"] .hp-tt-stars i:nth-child(1) { transition-delay: .18s; }
+html[data-hp-theme="dark"] .hp-tt-stars i:nth-child(2) { transition-delay: .28s; animation-delay: -1s; }
+html[data-hp-theme="dark"] .hp-tt-stars i:nth-child(3) { transition-delay: .38s; animation-delay: -2s; }
+@keyframes hpTwinkle { 50% { opacity: .35; } }
+
+/* toggle position inside the navbar:
+   phones  -> next to the burger button (always reachable)
+   desktop -> far right, after the links                    */
+.site-nav .navbar-toggler { order: 3; margin-left: 12px; }
+.site-nav .navbar-collapse { order: 4; }
+@media (min-width: 992px) {
+    .site-nav .navbar-collapse { order: 2; }
+    .hp-theme-toggle { order: 3; margin-left: 14px; }
+}
+/* phones: keep brand + switch + burger on ONE row */
+@media (max-width: 991px) {
+    .site-nav .brand-lockup { flex: 1 1 0; min-width: 0; margin-right: 8px; }
+    .site-nav .brand-text { min-width: 0; }
+    .site-nav .brand-text strong, .site-nav .brand-text small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .site-nav .navbar-toggler { margin-left: 10px; padding: 5px 9px; }
+}
+@media (max-width: 575px) {
+    .hp-theme-toggle { --w: 56px; --h: 30px; --k: 22px; --pad: 4px; }
+    .hp-tt-knob::before { width: 6px; height: 6px; left: 12px; top: 4px; }
+    .hp-tt-knob::after  { width: 4px; height: 4px; left: 5px; top: 12px; }
+    .hp-tt-stars i:nth-child(1) { left: 10px; top: 7px; }
+    .hp-tt-stars i:nth-child(2) { left: 20px; top: 18px; }
+    .hp-tt-stars i:nth-child(3) { left: 28px; top: 8px; }
+    .hp-tt-cloud { right: 6px; bottom: 5px; transform: scale(.85); }
+}
