@@ -1,4 +1,3 @@
-
 <?php
 
 // Use Render environment variables when deployed.
