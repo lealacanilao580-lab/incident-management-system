@@ -62,10 +62,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $residentId = (int)$q->fetchColumn();
 
                 $msg = "Your assigned response team updated incident {$a['report_code']} to {$newStatus}.";
+                if ($remarks !== '') {
+                    $msg .= ' Team note: ' . mb_strimwidth($remarks, 0, 300, '…', 'UTF-8');
+                }
+
+                $q = $pdo->prepare('SELECT team_name FROM response_teams WHERE id=?');
+                $q->execute([$teamId]);
+                $teamName = (string)$q->fetchColumn();
                 createNotification($pdo, $residentId, (int)$a['incident_id'], 'Assignment Status Updated', 'Incident Response Update', $msg);
                 logActivity($pdo, $userId, 'Team Assignment Status Updated', "Team account updated {$a['report_code']} from {$prev} to {$newStatus}.", 'Incident Assignment', $assignmentId);
 
                 $pdo->commit();
+
+                // Alert the response-team Telegram group (only after a successful commit).
+                try {
+                    telegram_queue_status_update_alert($pdo, [
+                        'incident_id'     => (int)$a['incident_id'],
+                        'report_code'     => $a['report_code'],
+                        'incident_type'   => $a['incident_type'],
+                        'location'        => $a['location'],
+                        'team_name'       => $teamName,
+                        'previous_status' => $prev,
+                        'new_status'      => $newStatus,
+                        'remarks'         => $remarks,
+                    ]);
+                } catch (Throwable $tgEx) {
+                    error_log('Team status Telegram group alert failed: ' . $tgEx->getMessage());
+                }
+
                 header('Location: dashboard.php?updated=1');
                 exit;
             } catch (Throwable $ex) {

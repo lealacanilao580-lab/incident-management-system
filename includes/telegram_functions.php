@@ -225,6 +225,60 @@ function telegram_queue_new_report_alert(PDO $pdo, array $incident): void
     ]);
 }
 
+/**
+ * Alert the response-team Telegram group when a team changes the status of
+ * an assignment. Call this AFTER the database transaction has been committed
+ * (group messages are sent regardless of later rollbacks).
+ *
+ * @param array $info keys: incident_id, report_code, incident_type, location,
+ *                    team_name, previous_status, new_status, remarks
+ */
+function telegram_queue_status_update_alert(PDO $pdo, array $info): void
+{
+    $cfg = telegram_config();
+    if (!telegram_is_configured() || $cfg['chat_id'] === '') {
+        error_log('Telegram status alert skipped: bot token or group chat_id is not configured.');
+        return;
+    }
+
+    $icons = [
+        'Acknowledged' => '👍',
+        'On the Way'   => '🚗',
+        'Responding'   => '🚨',
+        'Completed'    => '✅',
+    ];
+    $newStatus = (string)($info['new_status'] ?? '');
+    $icon = $icons[$newStatus] ?? '🔔';
+
+    $text = $icon . " <b>RESPONSE TEAM UPDATE</b>\n"
+        . "Reference: <b>" . telegram_h((string)($info['report_code'] ?? 'N/A')) . "</b>\n"
+        . "Type: " . telegram_h((string)($info['incident_type'] ?? 'N/A')) . "\n"
+        . "Location: " . telegram_h((string)($info['location'] ?? 'N/A')) . "\n"
+        . "Team: " . telegram_h((string)($info['team_name'] ?? 'N/A')) . "\n"
+        . "Status: " . telegram_h((string)($info['previous_status'] ?? '')) . " → <b>" . telegram_h($newStatus) . "</b>";
+
+    $remarks = trim((string)($info['remarks'] ?? ''));
+    if ($remarks !== '') {
+        if (function_exists('mb_strimwidth')) {
+            $remarks = mb_strimwidth($remarks, 0, 300, '…', 'UTF-8');
+        } elseif (strlen($remarks) > 300) {
+            $remarks = substr($remarks, 0, 297) . '...';
+        }
+        $text .= "\nRemarks: " . telegram_h($remarks);
+    }
+
+    if ($cfg['site_url'] !== '' && !empty($info['incident_id'])) {
+        $url = $cfg['site_url'] . '/admin/incident_details.php?id=' . (int)$info['incident_id'];
+        $text .= "\n<a href=\"" . telegram_h($url) . "\">Open report</a>";
+    }
+
+    telegram_enqueue($pdo, [
+        'kind'    => 'group',
+        'chat_id' => $cfg['chat_id'],
+        'html'    => $text,
+    ]);
+}
+
 function telegram_flush_queue(PDO $pdo): void
 {
     $queue = $GLOBALS['__telegram_queue'] ?? [];
@@ -263,6 +317,7 @@ function telegram_flush_queue(PDO $pdo): void
             $chatId = $stmt->fetchColumn();
 
             if (!$chatId) {
+                error_log('Telegram resident alert skipped: user ' . (int)$item['user_id'] . ' has not linked Telegram.');
                 continue;
             }
 
