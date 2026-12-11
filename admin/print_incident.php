@@ -82,7 +82,7 @@ $mediaExtension = '';
 
 if (!empty($incident['media_path'])) {
     $fileName = basename($incident['media_path']);
-    $mediaUrl = '../uploads/incidents/' . rawurlencode($fileName);
+    $mediaUrl = '../media.php?f=' . rawurlencode($fileName);
 
     $mediaExtension = strtolower(
         pathinfo($fileName, PATHINFO_EXTENSION)
