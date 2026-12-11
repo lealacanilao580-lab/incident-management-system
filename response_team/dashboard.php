@@ -62,14 +62,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $residentId = (int)$q->fetchColumn();
 
                 $msg = "Your assigned response team updated incident {$a['report_code']} to {$newStatus}.";
-                if ($remarks !== '') {
-                    $msg .= ' Team note: ' . mb_strimwidth($remarks, 0, 300, '…', 'UTF-8');
-                }
 
                 $q = $pdo->prepare('SELECT team_name FROM response_teams WHERE id=?');
                 $q->execute([$teamId]);
                 $teamName = (string)$q->fetchColumn();
-                createNotification($pdo, $residentId, (int)$a['incident_id'], 'Assignment Status Updated', 'Incident Response Update', $msg);
+                if ($residentId <= 0) {
+                    error_log("Team status update: incident {$a['report_code']} has no resident user_id, resident NOT notified.");
+                } elseif (!createNotification($pdo, $residentId, (int)$a['incident_id'], 'Assignment Status Updated', 'Incident Response Update', $msg)) {
+                    error_log("Team status update: createNotification FAILED for resident {$residentId}, incident {$a['report_code']} (see 'Notification creation failed' line above).");
+                }
                 logActivity($pdo, $userId, 'Team Assignment Status Updated', "Team account updated {$a['report_code']} from {$prev} to {$newStatus}.", 'Incident Assignment', $assignmentId);
 
                 $pdo->commit();
