@@ -431,7 +431,7 @@ function telegram_process_updates(PDO $pdo): int
         } elseif (preg_match('/^\/start(?:@\w+)?$/', $text)) {
             telegram_send(
                 $chatId,
-                "👋 <b>Lemery Incident Monitoring System</b>\n"
+                "<b>Lemery Incident Monitoring System</b>\n"
                 . "To receive updates about your reports here, log in to the website, "
                 . "open <b>My Profile → Telegram Alerts</b> and tap <b>Connect Telegram</b>."
             );

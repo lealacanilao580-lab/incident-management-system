@@ -876,7 +876,7 @@ body:has(.rd-page) .site-footer { display: none !important; }
         <div class="rd-hero rd-in" style="--d:0">
             <div class="rd-hero-text">
                 <span class="rd-hello"><?= e($greeting) ?>,</span>
-                <h1><?= e($firstName) ?> <span aria-hidden="true">&#128075;</span></h1>
+                <h1><?= e($firstName) ?></h1>
                 <p>
                     Report incidents in your community and follow the progress
                     of every report you have submitted.
