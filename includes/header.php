@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/notification_functions.php';
@@ -736,6 +735,35 @@ body.admin-layout {
                             </a>
                         </li>
 
+                    <?php elseif ($isLoggedIn && $userRole === 'response_team'): ?>
+
+                        <li class="nav-item">
+                            <a
+                                class="nav-link"
+                                href="/response_team/dashboard.php"
+                            >
+                                My Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a
+                                class="nav-link"
+                                href="/response_team/change_password.php"
+                            >
+                                Change Password
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a
+                                class="btn btn-green-outline ms-lg-2"
+                                href="/logout.php"
+                            >
+                                Log Out
+                            </a>
+                        </li>
+
                     <?php elseif (!$isLoggedIn): ?>
 
                         <li class="nav-item">
@@ -753,6 +781,17 @@ body.admin-layout {
                                 href="/register.php"
                             >
                                 Create Account
+                            </a>
+                        </li>
+
+                    <?php else: ?>
+
+                        <li class="nav-item">
+                            <a
+                                class="btn btn-green-outline ms-lg-2"
+                                href="/logout.php"
+                            >
+                                Log Out
                             </a>
                         </li>
 
