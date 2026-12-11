@@ -24,8 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($currentPassword === '' || $newPassword === '' || $confirmPassword === '') {
             $errors[] = 'Please complete all password fields.';
-        } elseif (strlen($newPassword) < 12) {
-            $errors[] = 'Your new password must be at least 12 characters long.';
+        } elseif ($pwErrors = password_policy_errors($newPassword, ['email' => $_SESSION['user']['email'] ?? '', 'name' => $_SESSION['user']['full_name'] ?? ''], 12)) {
+            $errors[] = $pwErrors[0];
         } elseif ($newPassword !== $confirmPassword) {
             $errors[] = 'The new password and confirmation do not match.';
         } elseif ($currentPassword === $newPassword) {
@@ -91,21 +91,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="alert alert-danger py-2"><?= e($error) ?></div>
         <?php endforeach; ?>
 
-        <form method="POST" autocomplete="off">
+        <form method="POST" autocomplete="off" data-fv-form>
             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
 
             <div class="mb-3">
                 <label for="current_password" class="form-label fw-semibold">Current password</label>
-                <input type="password" class="form-control" id="current_password" name="current_password" required autocomplete="current-password">
+                <input type="password" class="form-control" id="current_password" name="current_password" required autocomplete="current-password" data-fv="required">
             </div>
             <div class="mb-3">
                 <label for="new_password" class="form-label fw-semibold">New password</label>
-                <input type="password" class="form-control" id="new_password" name="new_password" minlength="12" required autocomplete="new-password">
-                <div class="hint mt-1">Use at least 12 characters.</div>
+                <input type="password" class="form-control" id="new_password" name="new_password" minlength="12" required autocomplete="new-password" data-fv="required password" data-fv-min="12">
+                <div class="hint mt-1">Use at least 12 characters with an uppercase letter, a lowercase letter, and a number.</div>
             </div>
             <div class="mb-4">
                 <label for="confirm_password" class="form-label fw-semibold">Confirm new password</label>
-                <input type="password" class="form-control" id="confirm_password" name="confirm_password" minlength="12" required autocomplete="new-password">
+                <input type="password" class="form-control" id="confirm_password" name="confirm_password" minlength="12" required autocomplete="new-password" data-fv="required match:#new_password">
             </div>
 
             <button type="submit" class="btn btn-success w-100">Save New Password</button>
@@ -115,5 +115,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </section>
 </main>
+<script src="/assets/js/form-validate.js"></script>
 </body>
 </html>

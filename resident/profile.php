@@ -50,10 +50,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = strtolower(trim($_POST['email'] ?? ''));
             $phone = trim($_POST['phone'] ?? '');
 
-            if ($fullName === '') {
-                $errors[] = "Full name is required.";
-            } elseif (strlen($fullName) > 120) {
-                $errors[] = "Full name must not exceed 120 characters.";
+            if ($nameError = validate_person_name($fullName)) {
+                $errors[] = $nameError;
             }
 
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -64,8 +62,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $errors[] = "Email address is too long.";
             }
 
-            if (strlen($phone) > 30) {
-                $errors[] = "Phone number must not exceed 30 characters.";
+            $cleanPhone = normalize_ph_phone($phone);
+            if ($cleanPhone === null) {
+                $errors[] = "Enter a valid Philippine mobile number (09XXXXXXXXX or +639XXXXXXXXX).";
+            } else {
+                $phone = $cleanPhone;
             }
 
             // Check duplicate email.
@@ -142,8 +143,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $errors[] = "Please enter your current password.";
             }
 
-            if (strlen($newPassword) < 8) {
-                $errors[] = "Your new password must be at least 8 characters.";
+            foreach (password_policy_errors($newPassword, [
+                'email' => $_SESSION['user']['email'] ?? '',
+                'name'  => $_SESSION['user']['full_name'] ?? ($_SESSION['user']['name'] ?? ''),
+            ]) as $pwError) {
+                $errors[] = $pwError;
             }
 
             if ($newPassword !== $confirmPassword) {
@@ -319,7 +323,7 @@ $firstLetter = strtoupper(mb_substr(trim($user['full_name']), 0, 1, 'UTF-8'));
                         <h2>Personal information</h2>
                         <p class="rp-desc">This is the contact information on your account.</p>
 
-                        <form method="POST">
+                        <form method="POST" data-fv-form>
                             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                             <input type="hidden" name="action" value="update_profile">
 
@@ -328,21 +332,21 @@ $firstLetter = strtoupper(mb_substr(trim($user['full_name']), 0, 1, 'UTF-8'));
                                     <label for="full_name">Full name</label>
                                     <input type="text" name="full_name" id="full_name" class="rp-input"
                                            value="<?= e($user['full_name']) ?>" maxlength="120"
-                                           autocomplete="name" required>
+                                           autocomplete="name" required data-fv="required name">
                                 </div>
 
                                 <div class="rp-field">
                                     <label for="email">Email address</label>
                                     <input type="email" name="email" id="email" class="rp-input"
                                            value="<?= e($user['email']) ?>" maxlength="150"
-                                           autocomplete="email" required>
+                                           autocomplete="email" required data-fv="required email">
                                 </div>
 
                                 <div class="rp-field">
                                     <label for="phone">Mobile number <span class="rp-hint">(optional)</span></label>
                                     <input type="tel" name="phone" id="phone" class="rp-input"
                                            value="<?= e($user['phone'] ?? '') ?>" maxlength="30"
-                                           autocomplete="tel">
+                                           autocomplete="tel" placeholder="09XXXXXXXXX" data-fv="phone">
                                 </div>
                             </div>
 
@@ -433,9 +437,9 @@ $firstLetter = strtoupper(mb_substr(trim($user['full_name']), 0, 1, 'UTF-8'));
                 <section id="security">
                     <div class="rp-panel rp-pad">
                         <h2>Password</h2>
-                        <p class="rp-desc">Use at least 8 characters. You will need your current password to change it.</p>
+                        <p class="rp-desc"><?= e(PASSWORD_RULES_TEXT) ?> You will need your current password to change it.</p>
 
-                        <form method="POST">
+                        <form method="POST" data-fv-form>
                             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                             <input type="hidden" name="action" value="change_password">
 
@@ -444,7 +448,7 @@ $firstLetter = strtoupper(mb_substr(trim($user['full_name']), 0, 1, 'UTF-8'));
                                     <label for="current_password">Current password</label>
                                     <div class="rp-pw">
                                         <input type="password" name="current_password" id="current_password"
-                                               class="rp-input" autocomplete="current-password" required>
+                                               class="rp-input" autocomplete="current-password" required data-fv="required">
                                         <button type="button" class="toggle-password" data-target="current_password"
                                                 aria-label="Show current password">Show</button>
                                     </div>
@@ -454,7 +458,7 @@ $firstLetter = strtoupper(mb_substr(trim($user['full_name']), 0, 1, 'UTF-8'));
                                     <label for="new_password">New password</label>
                                     <div class="rp-pw">
                                         <input type="password" name="new_password" id="new_password"
-                                               class="rp-input" minlength="8" autocomplete="new-password" required>
+                                               class="rp-input" minlength="<?= (int)PASSWORD_MIN_LENGTH ?>" autocomplete="new-password" required data-fv="required password">
                                         <button type="button" class="toggle-password" data-target="new_password"
                                                 aria-label="Show new password">Show</button>
                                     </div>
@@ -464,7 +468,7 @@ $firstLetter = strtoupper(mb_substr(trim($user['full_name']), 0, 1, 'UTF-8'));
                                     <label for="confirm_password">Confirm new password</label>
                                     <div class="rp-pw">
                                         <input type="password" name="confirm_password" id="confirm_password"
-                                               class="rp-input" minlength="8" autocomplete="new-password" required>
+                                               class="rp-input" minlength="<?= (int)PASSWORD_MIN_LENGTH ?>" autocomplete="new-password" required data-fv="required match:#new_password">
                                         <button type="button" class="toggle-password" data-target="confirm_password"
                                                 aria-label="Show confirmation password">Show</button>
                                     </div>
@@ -486,6 +490,7 @@ $firstLetter = strtoupper(mb_substr(trim($user['full_name']), 0, 1, 'UTF-8'));
 </div>
 
 <script src="/assets/js/telegram-link.js"></script>
+<script src="/assets/js/form-validate.js"></script>
 <script>
 (function () {
     // Show / hide password

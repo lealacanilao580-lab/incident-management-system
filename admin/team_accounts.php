@@ -14,7 +14,8 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
             $accountId = filter_var($_POST['account_id'] ?? '', FILTER_VALIDATE_INT);
             $temporaryPassword = $_POST['temporary_password'] ?? '';
             if (!$accountId) $errors[] = 'Invalid response team account.';
-            if (strlen($temporaryPassword) < 12 || strlen($temporaryPassword) > 200) $errors[] = 'Temporary password must be at least 12 characters.';
+            if (strlen($temporaryPassword) > 200) $errors[] = 'Temporary password must not exceed 200 characters.';
+            foreach (password_policy_errors($temporaryPassword, [], 12) as $pwError) $errors[] = $pwError;
             if (!$errors) {
                 $q = $pdo->prepare("SELECT id, full_name, response_team_id FROM users WHERE id = ? AND role = 'response_team' LIMIT 1");
                 $q->execute([$accountId]);
@@ -38,7 +39,8 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
         $password=$_POST['password'] ?? '';
         if (!$teamId) $errors[]='Select a valid response team.';
         if (!filter_var($email,FILTER_VALIDATE_EMAIL) || strlen($email)>190) $errors[]='Enter a valid login email.';
-        if (strlen($password)<10 || strlen($password)>200) $errors[]='Password must be at least 10 characters.';
+        if (strlen($password)>200) $errors[]='Password must not exceed 200 characters.';
+        foreach (password_policy_errors($password, ['email'=>$email], 12) as $pwError) $errors[]=$pwError;
         if (!$errors) {
             $q=$pdo->prepare("SELECT id,team_name,contact_person FROM response_teams WHERE id=? LIMIT 1"); $q->execute([$teamId]); $team=$q->fetch(PDO::FETCH_ASSOC);
             if (!$team) $errors[]='Selected team does not exist.';
@@ -162,11 +164,11 @@ require_once __DIR__ . '/../includes/header.php';
         <section class="team-card" aria-labelledby="createTeamAccountTitle">
             <div class="team-card-body">
                 <h2 class="team-card-heading" id="createTeamAccountTitle">Create Team Login</h2>
-                <form method="POST" class="row g-3 align-items-end">
+                <form method="POST" class="row g-3 align-items-end" data-fv-form>
                     <input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>">
                     <div class="col-md-4">
                         <label class="form-label" for="team_id">Response Team</label>
-                        <select class="form-select" id="team_id" name="team_id" required>
+                        <select class="form-select" id="team_id" name="team_id" required data-fv="required">
                             <option value="">Choose a team</option>
                             <?php foreach($teams as $t): if(!$t['account_id']): ?>
                                 <option value="<?=(int)$t['id']?>"><?=e($t['team_name'])?> — <?=e($t['team_category'])?></option>
@@ -175,11 +177,11 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                     <div class="col-md-4">
                         <label class="form-label" for="team_email">Login Email / Username</label>
-                        <input class="form-control" id="team_email" type="email" name="email" maxlength="190" required placeholder="team@example.com">
+                        <input class="form-control" id="team_email" type="email" name="email" maxlength="190" required placeholder="team@example.com" data-fv="required email">
                     </div>
                     <div class="col-md-4">
                         <label class="form-label" for="team_password">Temporary Password</label>
-                        <input class="form-control" id="team_password" type="password" name="password" minlength="10" maxlength="200" required autocomplete="new-password" placeholder="At least 10 characters">
+                        <input class="form-control" id="team_password" type="password" name="password" minlength="12" maxlength="200" required autocomplete="new-password" placeholder="At least 12 characters" data-fv="required password" data-fv-min="12">
                     </div>
                     <div class="col-12 d-flex flex-wrap align-items-center gap-3 pt-1">
                         <button class="btn btn-success" type="submit">Create Team Account</button>
@@ -224,11 +226,11 @@ require_once __DIR__ . '/../includes/header.php';
                                 <td><?=e($t['last_login_at'] ? date('M j, Y g:i A', strtotime($t['last_login_at'])) : 'Never')?></td>
                                 <td>
                                     <?php if($t['account_id']): ?>
-                                    <form method="POST" class="reset-form">
+                                    <form method="POST" class="reset-form" data-fv-form>
                                         <input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>">
                                         <input type="hidden" name="action" value="reset_password">
                                         <input type="hidden" name="account_id" value="<?=(int)$t['account_id']?>">
-                                        <input class="form-control" type="password" name="temporary_password" minlength="12" maxlength="200" required autocomplete="new-password" placeholder="New temporary password" aria-label="New temporary password for <?=e($t['team_name'])?>">
+                                        <input class="form-control" type="password" name="temporary_password" minlength="12" maxlength="200" required autocomplete="new-password" data-fv="required password" data-fv-min="12" placeholder="New temporary password" aria-label="New temporary password for <?=e($t['team_name'])?>">
                                         <button class="btn btn-sm btn-outline-warning" type="submit" onclick="return confirm('Reset this team account password? The user must change it at next login.');">Reset</button>
                                     </form>
                                     <?php else: ?>—<?php endif; ?>
@@ -245,4 +247,5 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
+<script src="/assets/js/form-validate.js"></script>
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

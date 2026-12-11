@@ -37,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $errors[] = "Full name must not exceed 120 characters.";
 
-    } elseif (!preg_match("/^[\p{L}\p{M}]+(?:[ .'-][\p{L}\p{M}]+)*$/u", $fullName)) {
+    } elseif (!preg_match("/^[\p{L}\p{M}]+\.?(?:[ '-][\p{L}\p{M}]+\.?)*$/u", $fullName)) {
 
         $errors[] = "Full name may only contain letters, spaces, periods, apostrophes, and hyphens.";
 
@@ -80,9 +80,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $errors[] = "Password is required.";
 
-    } elseif (strlen($password) < 8) {
+    } else {
 
-        $errors[] = "Password must contain at least 8 characters.";
+        foreach (password_policy_errors($password, ['email' => $email, 'name' => $fullName]) as $pwError) {
+            $errors[] = $pwError;
+        }
 
     }
 
@@ -1234,11 +1236,11 @@ body.register-page footer {
                     </div>
 
                     <small class="register-password-hint">
-                        Your password must contain at least 8 characters.
+                        <?= e(PASSWORD_RULES_TEXT) ?>
                     </small>
 
                     <div class="register-field-error" id="passwordError">
-                        Password must contain at least 8 characters.
+                        <?= e(PASSWORD_RULES_TEXT) ?>
                     </div>
 
                 </div>
@@ -1402,7 +1404,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const value = fullName.value.trim();
 
-        const namePattern = /^[\p{L}\p{M}]+(?:[ .'-][\p{L}\p{M}]+)*$/u;
+        const namePattern = /^[\p{L}\p{M}]+\.?(?:[ '-][\p{L}\p{M}]+\.?)*$/u;
 
         if (value === '') {
 
@@ -1523,13 +1525,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
         }
 
-        if (value.length < 8) {
+        var pwProblem = '';
+        if (value.length < <?= (int)PASSWORD_MIN_LENGTH ?>) {
+            pwProblem = 'Password must contain at least <?= (int)PASSWORD_MIN_LENGTH ?> characters.';
+        } else if (!/[a-z]/.test(value) || !/[A-Z]/.test(value)) {
+            pwProblem = 'Password must include both an uppercase and a lowercase letter.';
+        } else if (!/[0-9]/.test(value)) {
+            pwProblem = 'Password must include at least one number.';
+        }
 
-            setFieldError(
-                password,
-                'passwordError',
-                'Password must contain at least 8 characters.'
-            );
+        if (pwProblem !== '') {
+
+            setFieldError(password, 'passwordError', pwProblem);
 
             return false;
 

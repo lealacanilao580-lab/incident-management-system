@@ -27,8 +27,8 @@ if ($account && $_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (!verify_csrf()) {
         $error = "Your session has expired. Please refresh the page and try again.";
-    } elseif (strlen($password) < 8) {
-        $error = "Password must contain at least 8 characters.";
+    } elseif ($pwErrors = password_policy_errors($password)) {
+        $error = $pwErrors[0];
     } elseif ($password !== $confirm) {
         $error = "Passwords do not match. Please try again.";
     } else {
@@ -84,14 +84,14 @@ require_once __DIR__ . '/includes/auth_page_style.php';
 
                 <div class="field">
                     <label for="password">New Password</label>
-                    <input type="password" id="password" name="password" minlength="8"
-                           autocomplete="new-password" placeholder="At least 8 characters" required autofocus>
-                    <span class="hint">Your password must contain at least 8 characters.</span>
+                    <input type="password" id="password" name="password" minlength="<?= (int)PASSWORD_MIN_LENGTH ?>"
+                           autocomplete="new-password" placeholder="At least <?= (int)PASSWORD_MIN_LENGTH ?> characters" required autofocus>
+                    <span class="hint"><?= e(PASSWORD_RULES_TEXT) ?></span>
                 </div>
 
                 <div class="field">
                     <label for="confirm_password">Confirm New Password</label>
-                    <input type="password" id="confirm_password" name="confirm_password" minlength="8"
+                    <input type="password" id="confirm_password" name="confirm_password" minlength="<?= (int)PASSWORD_MIN_LENGTH ?>"
                            autocomplete="new-password" placeholder="Re-enter your password" required>
                     <span class="hint" id="matchHint"></span>
                 </div>
@@ -115,7 +115,7 @@ require_once __DIR__ . '/includes/auth_page_style.php';
                 confirmPw.addEventListener('input', check);
 
                 form.addEventListener('submit', function (event) {
-                    if (pw.value.length < 8 || pw.value !== confirmPw.value) {
+                    if (pw.value.length < <?= (int)PASSWORD_MIN_LENGTH ?> || pw.value !== confirmPw.value) {
                         event.preventDefault();
                         check();
                         return;
