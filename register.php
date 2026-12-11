@@ -609,6 +609,10 @@ body.register-page footer {
     line-height: 1.5;
 }
 
+.register-form-group:has(.register-field-error.show) .register-password-hint {
+    display: none;
+}
+
 .register-field-error.show {
     display: block;
 }
@@ -1568,8 +1572,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 'Passwords do not match.'
             );
 
-            passwordMatchMessage.textContent = 'Passwords do not match.';
-            passwordMatchMessage.className = 'password-match-message no-match';
+            // The red field error above already says this, so keep the second line empty.
+            passwordMatchMessage.textContent = '';
+            passwordMatchMessage.className = 'password-match-message';
 
             return false;
 
