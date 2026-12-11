@@ -29,6 +29,7 @@ $reportText = $isResident ? 'Report an Incident' : 'Report an Incident';
 ?>
 
 <link rel="stylesheet" href="/assets/css/home.css">
+<link rel="stylesheet" href="/assets/css/home-theme.css">
 <script>document.documentElement.classList.add('hp-js');</script>
 
 <!-- Icon sprite (stroke icons, inherit text colour) -->
